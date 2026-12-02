@@ -147,7 +147,9 @@ Everything is stored in `localStorage` behind `try/catch`, so the game still run
 
 ### Size
 
-The production build is about **164 KB** including the font and logo (no audio files), checked against a 300 KB limit in CI.
+The production build is about **216 KB** including the font, logo and the 44 KB DevCol intro video (no audio files), checked against a 300 KB limit in CI.
+
+A DevCol logo intro plays once per browser tab session (tap or press a key to skip); once it has played, the same tab won't show it again.
 
 ## How it was built
 
