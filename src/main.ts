@@ -29,6 +29,8 @@ import { releaseFocus } from './ui/focusRelease';
 import { waitForFont } from './ui/fonts';
 import { OverlayDelay } from './ui/overlayDelay';
 import { UI_CONFIG } from './ui/uiConfig';
+import { playLogoIntro, sessionIntroStorage } from './ui/logoIntro';
+import introUrl from './assets/devcol-intro.mp4';
 import { stageOf, track } from './analytics';
 import './ui/ui.css';
 
@@ -56,6 +58,19 @@ if (canvas instanceof HTMLCanvasElement) {
   let manualReduced = rmStore.load();
   let vibrationOn = vibStore.load();
   setVibrationEnabled(vibrationOn);
+
+  // DevCol 로고 인트로(탭 세션당 1회). 게임 부팅을 기다리지 않고 위에 덮기만 한다(Promise는 쓰지 않는다).
+  // 입력 차단은 window 캡처 리스너가 하므로 아래 게임 리스너보다 먼저 호출하면 충분하다.
+  void playLogoIntro({
+    videoUrl: introUrl,
+    storage: sessionIntroStorage(),
+    playedKey: UI_CONFIG.introPlayedKey,
+    startTimeoutMs: UI_CONFIG.introStartTimeoutMs,
+    maxMs: UI_CONFIG.introMaxMs,
+    fadeMs: UI_CONFIG.introFadeMs,
+    guardMs: UI_CONFIG.introGuardMs,
+    reducedMotion: () => effectiveReducedMotion(osReduced, manualReduced),
+  });
 
   const newLogic = (seed?: number, overrides?: Partial<BugSquashConfig>): BugSquashLogic =>
     new BugSquashLogic(createRng(seed ?? ((Date.now() ^ (Math.random() * 0x7fffffff)) >>> 0)), overrides);

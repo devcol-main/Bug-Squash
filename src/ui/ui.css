@@ -281,3 +281,18 @@
   .options-panel { gap: 0; }
   .options-title { font-size: calc(var(--u) * 5); }
 }
+
+/* 로고 인트로 오버레이 (Task 012). 모든 게임 UI(.ui, .options)보다 위. 페이드 시간은 JS가 transition으로 지정한다. */
+.logo-intro {
+  position: fixed; inset: 0; z-index: 1000;
+  background: #10110f; /* 영상 바탕색과 같다 */
+  opacity: 1;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.logo-intro.is-out { opacity: 0; } /* pointer-events는 끄지 않는다: 페이드 중 누른 포인터가 아래 버튼에 닿아 나중에 click이 되지 않게 */
+.logo-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo-intro .logo-intro-skip {
+  position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45); pointer-events: none;
+}

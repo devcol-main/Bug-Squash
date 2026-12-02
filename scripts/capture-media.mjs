@@ -170,6 +170,11 @@ async function openPage(port, scale) {
   cdp.port = port;
   await cdp.send('Page.enable');
   await cdp.send('Runtime.enable');
+  // 키 문자열은 src/ui/uiConfig.ts의 UI_CONFIG.introPlayedKey와 같아야 한다.
+  // 로고 인트로(Task 012)가 캡처를 덮지 않게, 문서가 만들어질 때마다 sessionStorage에 재생 완료 표시를 넣는다.
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: "try { sessionStorage.setItem('bugSquash.introPlayed', '1'); } catch (e) {}",
+  });
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: scale, mobile: true });
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   return cdp;
